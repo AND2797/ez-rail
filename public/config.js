@@ -1,0 +1,1 @@
+window.RAILBOARD_API_BASE = "http://localhost:8001/api";

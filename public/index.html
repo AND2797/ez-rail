@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ez-rail</title>
+    <link rel="stylesheet" href="../src/styles.css" />
+  </head>
+  <body>
+    <h1>ez-rail</h1>
+    <p>Simple train board.</p>
+    <p id="mode-pill">Demo timetable</p>
+
+    <hr />
+
+    <form id="search-form">
+      <p>
+        <label for="from-station">From</label><br />
+        <input
+          id="from-station"
+          name="fromStation"
+          list="station-options"
+          autocomplete="off"
+          placeholder="London Waterloo"
+          required
+        />
+      </p>
+
+      <p>
+        <label for="to-station">To</label><br />
+        <input
+          id="to-station"
+          name="toStation"
+          list="station-options"
+          autocomplete="off"
+          placeholder="Woking"
+          required
+        />
+      </p>
+
+      <p>
+        <button id="swap-button" type="button">Swap</button>
+      </p>
+
+      <p>
+        <label>
+          <input type="radio" name="boardType" value="departures" checked />
+          Departures
+        </label>
+        <label>
+          <input type="radio" name="boardType" value="arrivals" />
+          Arrivals
+        </label>
+      </p>
+
+      <p>
+        <label for="journey-time">Time</label><br />
+        <input id="journey-time" name="journeyTime" type="datetime-local" required />
+      </p>
+
+      <p>
+        <button type="submit">Show board</button>
+      </p>
+    </form>
+
+    <datalist id="station-options"></datalist>
+
+    <hr />
+
+    <h2>Popular routes</h2>
+    <div id="quick-route-list"></div>
+
+    <hr />
+
+    <h2 id="results-title">Board</h2>
+    <p id="results-subtitle">Search for a route to see the next trains.</p>
+    <p id="status-banner">
+      Demo mode is active. Results are generated locally for design and product
+      development.
+    </p>
+    <p id="results-meta" hidden></p>
+    <div id="results-list"></div>
+
+    <script src="./config.js"></script>
+    <script type="module" src="../src/app.js"></script>
+  </body>
+</html>
